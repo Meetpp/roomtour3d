@@ -125,4 +125,4 @@ _Things that look right and are wrong._
   type. Run `npm run dev` once, then run the check again.
 - Next.js cuts a request to `/api` at 10 MB, and then an upload hangs with no error. `proxyClientMaxBodySize` in `apps/web/next.config.ts` raises it to 25 MB. Keep it equal to `MAX_BODY_MB`.
 - `apps/web/.env` wins over the root `.env` for the web app. Its `API_PROXY_TARGET` decides which API `/api` reaches. The hosted API has no `/plans` yet.
-- `DATABASE_URL` with the host `db` works only inside Docker. On a laptop the host is `localhost:55432`.
+- One database for the laptop and Docker: the PostgreSQL of the machine on `localhost:5432`. The Docker `api` and `web` use `network_mode: host` to reach it.

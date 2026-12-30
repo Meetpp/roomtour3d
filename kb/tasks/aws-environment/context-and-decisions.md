@@ -17,6 +17,7 @@
 | 4 | 2026-12-25 | PostgreSQL uses port 55432 on our own machines | Ports 5432 and 5433 were already in use on one of them | Claude, for Abhishek |
 | 5 | 2026-12-25 | The setting is `DATABASE_URL`, not `DB_URL` | The server and the sign-in branch already use this name | Abhishek |
 | 6 | 2026-12-25 | PostgreSQL only, through `db.py` and Alembic of the sign-in branch | One database setup for the whole API | Abhishek |
+| 7 | 2026-12-30 | One database on our machines: the local PostgreSQL on `localhost:5432` (database `postgres`), for the API on the laptop and in Docker. Replaces decision 4. The server keeps its own | The owner wants one database everywhere | Claude, for the owner |
 
 ## Tried and dropped
 _Nothing yet._

@@ -19,7 +19,7 @@
     "check": "npm run typecheck --workspace @toptable/web && npm run test --workspace @toptable/web && npm run check:api",
     "check:api": "cd apps/api && uv run python -c \"import app.main; print('api imports ok')\"",
     "test:api": "cd apps/api && uv run pytest -q",
-    "db:up": "docker compose up -d --wait db",
+    "db:up": "pg_isready -h localhost -p 5432",
     "db:migrate": "cd apps/api && uv run alembic upgrade head",
     "db:sample": "cd apps/api && uv run python -m app.sample_data",
     "2fa:off": "cd apps/api && uv run python -m app.two_factor_off",

@@ -76,7 +76,7 @@ class Settings(BaseSettings):
     # themselves are never in .env. Empty: the page cannot save a key.
     ai_keys_secret: SecretStr | None = None
 
-    database_url: SecretStr = SecretStr("postgresql+psycopg://toptable@localhost:55432/toptable")
+    database_url: SecretStr = SecretStr("postgresql+psycopg://postgres:root@localhost:5432/postgres")
 
     # Razorpay in test mode (F22). Only a key that starts with "rzp_test_" is used.
     razorpay_key_id: str = ""

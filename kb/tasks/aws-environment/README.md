@@ -16,7 +16,7 @@
 2. Add HTTPS for the API. It needs a domain name.
 
 ## How to run or check it
-- On your machine: `npm run db:up` starts PostgreSQL on port 55432.
+- On your machine: the API uses the local PostgreSQL on port 5432. `npm run db:up` checks that it answers.
 - On the server: follow "Run on the server (EC2)" in the `README.md` of the code repo.
 
 ## Files

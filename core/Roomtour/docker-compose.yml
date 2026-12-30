@@ -1,57 +1,39 @@
 services:
+  # The database is the PostgreSQL on this machine (localhost:5432), not a container. It accepts
+  # connections from this machine only, so the api and web containers use the network of the host.
+  # Linux only: Docker Desktop on macOS or Windows does not support network_mode "host" the same way.
   api:
     build:
       context: ./apps/api
-    ports:
-      - "8000:8000"
+    network_mode: host
     environment:
       APP_ENV: development
       CORS_ORIGINS: http://localhost:3000
-      # "api" is the name that the web container uses.
-      ALLOWED_HOSTS: localhost,127.0.0.1,api
-      DATABASE_URL: postgresql://${POSTGRES_USER:-toptable}:${POSTGRES_PASSWORD:-change-me}@db:5432/${POSTGRES_DB:-toptable}
+      ALLOWED_HOSTS: localhost,127.0.0.1
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-root}@localhost:5432/${POSTGRES_DB:-postgres}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
-      SMTP_HOST: mail
+      SMTP_HOST: localhost
       EMAIL_ENABLED: ${EMAIL_ENABLED:-false}
     volumes:
       - ./apps/api/app:/srv/app:ro
     command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
     depends_on:
-      db:
-        condition: service_healthy
+      - mail
 
   web:
     build:
       context: ./apps/web
-    ports:
-      - "3000:3000"
+    network_mode: host
     environment:
       NEXT_PUBLIC_API_URL: /api
-      API_PROXY_TARGET: http://api:8000
+      API_PROXY_TARGET: http://localhost:8000
     volumes:
       - ./apps/web/src:/srv/src:ro
       - ./apps/web/public:/srv/public:ro
     command: npm run dev -- --hostname 0.0.0.0
     depends_on:
       - api
-
-  db:
-    image: postgres:17-alpine
-    # Only this machine can connect. Port 55432, because 5432 and 5433 are often in use.
-    ports:
-      - "127.0.0.1:55432:5432"
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER:-toptable}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
-      POSTGRES_DB: ${POSTGRES_DB:-toptable}
-    volumes:
-      - db-data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
 
   # Catches every email and shows it on http://localhost:8025. Nothing goes to a real address.
   mail:
@@ -62,6 +44,3 @@ services:
     ports:
       - "127.0.0.1:1025:1025"
       - "127.0.0.1:8025:8025"
-
-volumes:
-  db-data:

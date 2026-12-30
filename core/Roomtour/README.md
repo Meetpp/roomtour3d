@@ -28,11 +28,12 @@ root scripts start it for you.
 
 ## Database
 
-PostgreSQL runs in Docker (on macOS with Colima, run `colima start` first).
-Set `POSTGRES_PASSWORD` in `.env`, use the same password in `DATABASE_URL`, then:
+PostgreSQL runs on this machine, on `localhost:5432`: the API on the laptop and the API in Docker
+use the same database. Set `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB` in `.env`, use the same
+values in `DATABASE_URL`, then:
 
 ```
-npm run db:up        # start PostgreSQL on port 55432
+npm run db:up        # check that PostgreSQL answers on port 5432
 npm run db:migrate   # create or update the tables; run it again after a pull
 npm run db:sample    # optional: two sample builders with people of each role. Set SAMPLE_PASSWORD first
 ```
