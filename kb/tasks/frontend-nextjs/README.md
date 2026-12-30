@@ -14,7 +14,7 @@ Code repo, branch `frontend-nextjs`. Files: `apps/web/` (rewritten), root `packa
 3. Build the first feature screen using `DESIGN.md` and `/design`.
 
 ## How to run or check it
-In the code repo (`core/hackathon-2026-team-top-table/`):
+In the code repo (`core/Roomtour/`):
 
 | Command | What you must see |
 |---|---|

@@ -17,7 +17,7 @@ PRIMARY, ON_PRIMARY = "#ffffff", "#000000"  # --primary, --primary-foreground
 
 FONT = "'DM Sans','Google Sans',Helvetica,Arial,sans-serif"
 MONO = "'Geist Mono',Menlo,Consolas,monospace"
-SENDER = "This email was sent by Team Top Table."
+SENDER = "This email was sent by Room Tour 3D."
 LOGO_ID = "logo@twinnest"  # app/mailer.py adds email_logo.png to the email
 
 

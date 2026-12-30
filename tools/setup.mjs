@@ -195,7 +195,7 @@ async function tokenPlan() {
 }
 
 async function main() {
-  console.log(`\n${cyan(bold('  Team Top Table · project setup'))}`);
+  console.log(`\n${cyan(bold('  Room Tour 3D · project setup'))}`);
   console.log(dim(`  Code repo ${REPO} → ${SHOWN}`));
 
   if (!process.stdin.isTTY) fail('Run this in an interactive terminal: npm run setup');

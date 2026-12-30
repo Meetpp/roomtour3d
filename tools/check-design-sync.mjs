@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 
 const ROOT_COPY = "DESIGN.md";
-const CODE_COPY = "core/hackathon-2026-team-top-table/DESIGN.md";
+const CODE_COPY = "core/Roomtour/DESIGN.md";
 
 function hash(path) {
   return createHash("sha256").update(readFileSync(path)).digest("hex");

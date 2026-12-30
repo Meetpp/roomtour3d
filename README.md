@@ -1,4 +1,4 @@
-# Team Top Table: hackathon
+# Room Tour 3D
 
 ## Walkthrough: what is finished
 

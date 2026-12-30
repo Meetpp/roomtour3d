@@ -1,4 +1,4 @@
-# Team Top Table: hackathon project
+# Room Tour 3D project
 
 We build a working demo in a hackathon. Nine people share this repo, and each person uses Claude Code.
 
@@ -6,7 +6,7 @@ We build a working demo in a hackathon. Nine people share this repo, and each pe
 | Repo | Folder | Holds | Host |
 |---|---|---|---|
 | **Root repo** | this folder | Knowledge base and task tracking: `kb/`, `README.md`, `.claude/commands/`, `tools/` | GitHub, **public** |
-| **Code repo** | `core/hackathon-2026-team-top-table/` | All product code | AWS CodeCommit |
+| **Code repo** | `core/Roomtour/` | All product code | AWS CodeCommit |
 
 - `npm run setup` clones the code repo into `core/`. If the folder is missing, ask the person to run it in their own terminal. It asks questions, so do not run it for them.
 - Open Claude Code in the root folder. Then you have the rules, the `/hk-` commands and the code together.
@@ -14,7 +14,7 @@ We build a working demo in a hackathon. Nine people share this repo, and each pe
 - The root repo ignores `core/`. Never add a file from it here, and never copy code or a secret from it into `kb/`.
 - In the `/hk-` commands and in `kb/`, the words "app", "code", "feature branch" and "merge the code" mean the code repo. This is also true when a command says "in this repo" about the app.
 - `kb/`, cards, walkthrough files and test files are always in the root repo.
-- Run git for the code repo with `git -C core/hackathon-2026-team-top-table ...`. Check which repo you are in before you commit.
+- Run git for the code repo with `git -C core/Roomtour ...`. Check which repo you are in before you commit.
 
 ## Prototype folder: read only
 `Proto/` in the root folder holds the UI prototype. It is for reading and UI reference only.

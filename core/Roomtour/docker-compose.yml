@@ -6,6 +6,10 @@ services:
     build:
       context: ./apps/api
     network_mode: host
+    # The rest of the settings (AI keys, sign-in, rate limits). The values below replace it.
+    env_file:
+      - path: .env
+        required: false
     environment:
       APP_ENV: development
       CORS_ORIGINS: http://localhost:3000

@@ -1,4 +1,4 @@
-# Team Top Table — app
+# Room Tour 3D — app
 
 Monorepo with two apps:
 

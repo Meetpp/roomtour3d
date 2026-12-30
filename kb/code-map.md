@@ -1,6 +1,6 @@
 # Code map
 
-Where things are in the code repo (`core/hackathon-2026-team-top-table/`). Read it before you search the code. All paths start at the root of the code repo.
+Where things are in the code repo (`core/Roomtour/`). Read it before you search the code. All paths start at the root of the code repo.
 
 - **Last checked:** 2026-12-25, code repo commit `fb1e412`, design system added after
 - Keep one short line for each entry. Write the path, not the code.

@@ -1,8 +1,8 @@
 {
-  "name": "hackathon-2026-team-top-table",
+  "name": "roomtour3d",
   "private": true,
   "version": "0.1.0",
-  "description": "Team Top Table hackathon monorepo: Next.js web app and FastAPI backend.",
+  "description": "Room Tour 3D monorepo: Next.js web app and FastAPI backend.",
   "workspaces": [
     "apps/web"
   ],

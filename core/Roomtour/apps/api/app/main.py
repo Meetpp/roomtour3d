@@ -1,4 +1,4 @@
-"""FastAPI application for Team Top Table.
+"""FastAPI application for Room Tour 3D.
 
 Add one router per feature in app/routers/ and include it below.
 """
@@ -47,7 +47,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(
-    title="Team Top Table API",
+    title="Room Tour 3D API",
     version="0.1.0",
     lifespan=lifespan,
     # The docs show every endpoint, so they are off in production.

@@ -7,4 +7,4 @@ router = APIRouter()
 
 @router.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "ok", "service": "toptable-api"}
+    return {"status": "ok", "service": "roomtour3d-api"}

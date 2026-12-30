@@ -1,7 +1,7 @@
 [project]
-name = "toptable-api"
+name = "roomtour3d-api"
 version = "0.1.0"
-description = "Team Top Table hackathon API."
+description = "Room Tour 3D API."
 requires-python = ">=3.10"
 dependencies = [
     "fastapi>=0.115.0",

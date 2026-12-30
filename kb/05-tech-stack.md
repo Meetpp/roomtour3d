@@ -15,7 +15,7 @@ The stack is in the code repo. Abhishek has not confirmed it yet.
 The web app moved from React + Vite to Next.js on 2026-12-25. See `kb/tasks/frontend-nextjs/`.
 
 ## Run the project
-You need Node 20 or newer and [uv](https://docs.astral.sh/uv/). Run these in the code repo (`core/hackathon-2026-team-top-table/`), not in the root repo.
+You need Node 20 or newer and [uv](https://docs.astral.sh/uv/). Run these in the code repo (`core/Roomtour/`), not in the root repo.
 
 | Task | Command |
 |---|---|

@@ -1,0 +1,6 @@
+node_modules
+.next
+# Secrets never go into the image.
+.env
+.env.*
+!.env.example
