@@ -1,0 +1,34 @@
+{
+  "name": "hackathon-2026-team-top-table",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Team Top Table hackathon monorepo: Next.js web app and FastAPI backend.",
+  "workspaces": [
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "npm install && npm run setup:api",
+    "setup:api": "cd apps/api && uv sync",
+    "dev": "concurrently --names \"web,api\" --prefix-colors \"cyan,magenta\" \"npm run dev:web\" \"npm run dev:api\"",
+    "dev:web": "npm run dev --workspace @toptable/web",
+    "dev:api": "cd apps/api && uv run uvicorn app.main:app --reload --port 8000",
+    "build": "npm run build --workspace @toptable/web",
+    "check": "npm run typecheck --workspace @toptable/web && npm run test --workspace @toptable/web && npm run check:api",
+    "check:api": "cd apps/api && uv run python -c \"import app.main; print('api imports ok')\"",
+    "test:api": "cd apps/api && uv run pytest -q",
+    "db:up": "docker compose up -d --wait db",
+    "db:migrate": "cd apps/api && uv run alembic upgrade head",
+    "db:sample": "cd apps/api && uv run python -m app.sample_data",
+    "2fa:off": "cd apps/api && uv run python -m app.two_factor_off",
+    "mail:up": "docker compose up -d mail",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down",
+    "deploy": "vercel deploy --prod"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

@@ -1,0 +1,60 @@
+# The EC2 server: the API and PostgreSQL on one machine.
+# Needs a .env file next to this file. The steps are in README.md.
+services:
+  api:
+    build:
+      context: ./apps/api
+    restart: unless-stopped
+    ports:
+      # Only this machine can reach it: visitors come in through nginx.
+      - "127.0.0.1:8000:8000"
+    env_file: .env
+    # Creates or updates the tables first. Sign-in does not start without them.
+    command: sh -c "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    environment:
+      APP_ENV: production
+      # The names of the API on the internet. This replaces the value in .env: without the
+      # right name, the API answers "Invalid host header" to every request.
+      ALLOWED_HOSTS: api.twinnest.homes,twinnest.homes,localhost,127.0.0.1
+      # Built from the POSTGRES_ values, so the password is in one place.
+      DATABASE_URL: postgresql://${POSTGRES_USER:?}:${POSTGRES_PASSWORD:?}@db:5432/${POSTGRES_DB:?}
+      # Empty in .env: the emails go to the mail catcher below. For real email, set both and the user.
+      SMTP_HOST: ${SMTP_HOST:-mail}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      # nginx on this machine reaches the container through Docker's own network. Trust only these
+      # two, so the request limits see the address of the visitor and nobody can invent one.
+      FORWARDED_ALLOW_IPS: 127.0.0.1,172.16.0.0/12
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    # No "ports" here on purpose: only the API container can reach the database.
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: ${POSTGRES_DB:?}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Catches every email. The links for a new password are in it, so a person who sees this inbox
+  # can take over any account. Never open the port, and never put it behind nginx.
+  # To read it: ssh -L 8025:localhost:8025 <user>@<server>, then open http://localhost:8025
+  mail:
+    image: axllent/mailpit:v1.35.1
+    environment:
+      # A web page with a different name cannot read the inbox through the browser.
+      MP_ALLOWED_HOSTS: localhost,127.0.0.1
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"
+
+volumes:
+  db-data:

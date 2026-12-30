@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 -6 364 364" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- The mark of components/shell/logo.tsx. A tab icon cannot read the tokens, so these are the brand colours of globals.css. -->
+  <style>
+    .ink { fill: #35332f; } .line { stroke: #35332f; }
+    @media (prefers-color-scheme: dark) { .ink { fill: #f6f5ee; } .line { stroke: #f6f5ee; } }
+  </style>
+  <path class="ink" d="M84 230H312A199 199 0 0 1 84 230Z"/>
+  <g fill="#747c5b" stroke="#747c5b">
+    <path d="M96 238H300A199 199 0 0 1 96 238Z" stroke="none"/>
+    <path d="M131 116V240M265 116V240" stroke-width="24"/>
+    <path d="M95 137.5 198 42.5 301 137.5 293 146.3 198 58.6 103 146.3ZM255 70H269V110H255Z" stroke-width="12"/>
+  </g>
+  <path d="M168 238V185a30 30 0 0 1 60 0V238Z" fill="#d5c6a9"/>
+  <path class="line" d="M30 194C62 262 128 289.5 198 289.5S334 262 366 194" stroke-width="24"/>
+</svg>

@@ -1,0 +1,615 @@
+/* The house beside a sign-in form. Every colour is a mix of the --brand-* tokens in globals.css. */
+
+.screen {
+  /* How closed the house is, how lit its rooms are, how dark the evening is: 0 to 1. */
+  --closed: 0;
+  --lit: 0;
+  --night: 0;
+  --wall-alpha: 0.42;
+  --oak-alpha: 0.72;
+  --door: 104deg;
+  --roof: translateZ(5px) rotateX(15deg);
+  --size: 0.78;
+  /* The steps of the house: how high it stands, if the roof is on, and how a person looks at it. */
+  --up: 1;
+  --sink: 0px;
+  --roofed: 1;
+  --lift: 0px;
+  --look-x: 58deg;
+  --look-z: 33deg;
+  --far: 1;
+  --rooms: auto;
+  --wait-low: 0ms;
+  --wait-high: var(--duration-base);
+
+  --line: color-mix(in oklab, var(--brand-charcoal) 80%, var(--brand-night));
+  --plaster: color-mix(in oklab, var(--brand-off-white) 80%, var(--brand-sand));
+  --plaster-south: color-mix(in oklab, var(--brand-stone) 60%, var(--brand-sand));
+  --plaster-east: color-mix(in oklab, var(--brand-stone) 55%, var(--brand-taupe));
+  --wood: color-mix(in oklab, var(--brand-lamp), var(--brand-sunset));
+  --oak: color-mix(in oklab, var(--wood) 52%, var(--brand-charcoal));
+  --oak-dark: color-mix(in oklab, var(--wood) 30%, var(--brand-charcoal));
+}
+
+/* No email yet: there is only the plan, and a person looks at it from above. */
+.screen:has(input[type="email"]:invalid) {
+  --up: 0.001;
+  --sink: -6px;
+  --look-x: 34deg;
+  --look-z: 16deg;
+  --far: 1.04;
+  --rooms: none;
+  --wait-low: var(--duration-base);
+  --wait-high: 0ms;
+}
+
+/* The roof comes with the last step: a password that is complete. */
+.screen:has(input[type="email"]:invalid, input[autocomplete$="password"]:invalid) {
+  --roofed: 0;
+  --lift: 70px;
+}
+
+/* The email is right: the lights go on, room by room. */
+.screen:has(input[type="email"]:valid) {
+  --lit: 1;
+}
+
+/* A hidden password: the roof, the door and the curtains close. The eye button opens them again. */
+.screen:not(.done):has(div:focus-within > input[type="password"]) {
+  --closed: 1;
+  --wall-alpha: 1;
+  --oak-alpha: 1;
+  --door: 0deg;
+  --roof: none;
+}
+
+/* Signed in: the house opens and it is evening, until the next page is there. */
+.done {
+  --lit: 1;
+  --night: 1;
+  --door: 122deg;
+  --roof: translateZ(26px) rotateX(20deg);
+}
+
+/* --- The space around the house -------------------------------------------------------------- */
+
+.scene,
+.sky,
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.scene {
+  z-index: -1;
+}
+
+/* A wide window has two halves: the house on the left, the form on the right. */
+@media (min-width: 1100px) {
+  .scene,
+  .sky,
+  .stage {
+    right: 50%;
+  }
+  .scene {
+    border-right: 1px solid color-mix(in oklab, var(--brand-sand) 18%, transparent);
+  }
+}
+
+/* A quiet dark, with lamp light behind the house. */
+.sky {
+  background:
+    radial-gradient(90% 60% at 100% 100%, color-mix(in oklab, var(--brand-olive) 22%, transparent), transparent),
+    color-mix(in oklab, var(--brand-charcoal) 45%, var(--brand-night));
+}
+
+.sky::before {
+  content: "";
+  position: absolute;
+  left: -10%;
+  top: -10%;
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--brand-taupe) 62%, transparent), transparent);
+}
+
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--brand-night) 65%, transparent);
+  opacity: var(--night);
+  transition: opacity var(--duration-slower) var(--ease-standard);
+}
+
+.stage {
+  perspective: 1900px;
+  perspective-origin: 50% 30%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.world {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 312px;
+  height: 300px;
+  margin: -160px 0 0 -156px;
+  transform: scale(calc(var(--size) * var(--far))) rotateX(calc(var(--look-x) + var(--tilt, 0deg))) rotateZ(calc(var(--look-z) + var(--turn, 0deg)));
+  transition: transform var(--duration-slower) var(--ease-emphasized);
+  animation: turn var(--duration-slower) var(--ease-emphasized) backwards;
+}
+
+.world,
+.world div {
+  transform-style: preserve-3d;
+}
+
+.world div {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0 0;
+}
+
+.world i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+/* --- It rises from the plan: the ground floor, the upper floor, then the roof ------------------ */
+
+.world .ground {
+  transform: translateZ(var(--sink)) scale3d(1, 1, var(--up));
+  transition: transform var(--duration-slower) var(--ease-emphasized) var(--wait-low);
+  animation: grow var(--duration-slower) var(--ease-standard) backwards;
+}
+
+.world .ride {
+  --from: -64px;
+  /* The upper floor sits on the ground floor, 64px high, so it goes down with it. */
+  transform: translateZ(calc(var(--sink) - 64px * (1 - var(--up))));
+  transition: transform var(--duration-slower) var(--ease-emphasized) var(--wait-low);
+  animation: rise var(--duration-slower) var(--ease-standard) backwards;
+}
+
+.world .upper {
+  transform-origin: 0 0 64px;
+  transform: scale3d(1, 1, var(--up));
+  transition: transform var(--duration-slower) var(--ease-emphasized) var(--wait-high);
+  animation: grow var(--duration-slower) var(--ease-standard) var(--duration-slower) backwards;
+}
+
+.world .lift {
+  --from: -72px;
+  transform: translateZ(var(--lift));
+  transition: transform var(--duration-slower) var(--ease-emphasized);
+  animation: rise var(--duration-slower) var(--ease-standard) var(--duration-slower) backwards;
+}
+
+.world .roof {
+  transform-origin: 0 0 136px;
+  transform: var(--roof);
+  transition: transform var(--duration-slower) var(--ease-emphasized);
+  animation: open var(--duration-slower) var(--ease-emphasized) calc(var(--duration-slower) * 2) backwards;
+}
+
+@keyframes turn {
+  from {
+    transform: scale(calc(var(--size) * 0.94)) rotateX(48deg) rotateZ(68deg);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scale3d(1, 1, 0.01);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateZ(var(--from));
+  }
+}
+
+@keyframes open {
+  from {
+    transform: none;
+  }
+}
+
+/* --- Materials ------------------------------------------------------------------------------- */
+
+.shade {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--brand-night) 62%, transparent),
+    color-mix(in oklab, var(--brand-night) 34%, transparent) 48%,
+    transparent
+  );
+}
+
+/* The shade of the house on the sheet. */
+.world .contact {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--brand-night) 80%, transparent) 60%,
+    transparent
+  );
+  opacity: var(--up);
+  transition: opacity var(--duration-slower) var(--ease-standard) var(--wait-low);
+}
+
+/* The drawing. 26 px is one metre, and the sheet starts 2.5 m left of the house and 2.7 m behind it. */
+.plan {
+  position: absolute;
+  left: -65px;
+  top: -70.2px;
+  width: 442px;
+  height: 421.2px;
+  border: 1px solid color-mix(in oklab, var(--brand-sand) 45%, transparent);
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 5.2px / 100% 13px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 13px 100%,
+    color-mix(in oklab, var(--brand-charcoal) 88%, var(--brand-taupe));
+  --grid: color-mix(in oklab, var(--brand-sand) 7%, transparent);
+  pointer-events: none;
+}
+.plan path {
+  fill: none;
+}
+.plan .walls {
+  stroke: var(--brand-off-white);
+  stroke-width: 0.2;
+  stroke-linecap: square;
+}
+.plan .thin {
+  stroke: var(--brand-sand);
+  stroke-width: 0.05;
+}
+.plan text {
+  fill: var(--brand-sand);
+  font-size: 0.5px;
+  text-anchor: middle;
+}
+
+/* Stone in courses. The two conic gradients are the joints, one for each row. */
+.stone {
+  --joint: color-mix(in oklab, var(--brand-charcoal) 45%, transparent);
+  background:
+    linear-gradient(var(--joint) 1px, transparent 1px) 0 0 / 100% 12px,
+    conic-gradient(from 270deg at 1px 12px, var(--joint) 90deg, transparent 0) 10px 0 / 34px 24px,
+    conic-gradient(from 270deg at 1px 12px, var(--joint) 90deg, transparent 0) 27px 12px / 34px 24px,
+    var(--face);
+  --face: color-mix(in oklab, var(--brand-sand) 45%, var(--brand-taupe));
+}
+.stone.east {
+  --face: color-mix(in oklab, var(--brand-taupe) 86%, var(--brand-charcoal));
+}
+
+.plaster {
+  background: var(--plaster);
+}
+.plaster.south {
+  background: var(--plaster-south);
+}
+.plaster.east {
+  background: var(--plaster-east);
+}
+
+.oak {
+  background: repeating-linear-gradient(90deg, var(--oak) 0 4px, var(--oak-dark) 4px 5px);
+}
+.oak.east {
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--oak) 80%, var(--brand-charcoal)) 0 4px,
+    var(--oak-dark) 4px 5px
+  );
+}
+
+.hall {
+  background: linear-gradient(
+    color-mix(in oklab, var(--brand-lamp) 70%, var(--brand-off-white)),
+    color-mix(in oklab, var(--brand-lamp) 75%, var(--brand-charcoal))
+  );
+}
+
+.light {
+  background: color-mix(in oklab, var(--brand-lamp) 30%, var(--brand-off-white));
+}
+
+.world .door {
+  width: 28px;
+  height: 54px;
+  transform: translate3d(188px, 261.4px, 2px) rotateZ(var(--door)) rotateX(90deg);
+  transition: transform var(--duration-slower) var(--ease-emphasized);
+}
+
+.window {
+  --frames: 100%;
+  --shine: color-mix(in oklab, var(--brand-off-white) 40%, transparent);
+  --pane: color-mix(in oklab, var(--brand-haze) 14%, transparent);
+  border: 2px solid var(--line);
+  background:
+    linear-gradient(90deg, var(--line) 2px, transparent 2px) -1px 0 / var(--frames) 100%,
+    linear-gradient(118deg, var(--shine), var(--pane) 32%, var(--pane) 55%, var(--shine) 64%, var(--pane) 72%);
+}
+.four {
+  --frames: 25%;
+}
+.two {
+  --frames: 50%;
+}
+.window.lamp {
+  background:
+    linear-gradient(90deg, var(--line) 2px, transparent 2px) -1px 0 / var(--frames) 100%,
+    linear-gradient(118deg, var(--shine), transparent 30%),
+    linear-gradient(
+      color-mix(in oklab, var(--brand-lamp) 50%, var(--brand-sand)),
+      color-mix(in oklab, var(--brand-lamp) 25%, var(--brand-taupe))
+    );
+}
+/* The curtains. */
+.window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--brand-sand) 85%, var(--brand-off-white)) 0 5px,
+    color-mix(in oklab, var(--brand-sand) 70%, var(--brand-taupe)) 5px 8px
+  );
+  opacity: var(--closed);
+  transition: opacity var(--duration-slower) var(--ease-standard);
+}
+
+/* The outside walls are half clear, so the rooms show. They are solid when the house is closed. */
+.wall {
+  background: var(--plaster);
+}
+.wall.south {
+  background: var(--plaster-south);
+}
+.wall.east {
+  background: var(--plaster-east);
+}
+.world .glass {
+  opacity: var(--wall-alpha);
+  transition: opacity var(--duration-slower) var(--ease-standard);
+}
+.world .oak.glass {
+  opacity: var(--oak-alpha);
+}
+.inside {
+  border: 1px solid color-mix(in oklab, var(--brand-off-white) 55%, transparent);
+  background: color-mix(in oklab, var(--brand-off-white) 30%, transparent);
+}
+.rail {
+  border-bottom: 2px solid var(--line);
+  background: color-mix(in oklab, var(--brand-haze) 30%, transparent);
+}
+
+.floor {
+  background: color-mix(in oklab, var(--brand-taupe) 90%, var(--brand-charcoal));
+}
+.world .room {
+  --on: var(--lit);
+  --plank: color-mix(in oklab, var(--brand-taupe) 78%, var(--brand-lamp));
+  pointer-events: var(--rooms);
+  cursor: pointer;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--plank) 0 9px,
+    color-mix(in oklab, var(--plank) 86%, var(--brand-charcoal)) 9px 10px
+  );
+}
+.room::before,
+.room::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transition: opacity var(--duration-slow) var(--ease-standard);
+  transition-delay: inherit;
+}
+.room::before {
+  background: var(--brand-charcoal);
+  opacity: calc(0.42 * (1 - var(--on)));
+}
+.room::after {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--brand-lamp) 70%, var(--brand-off-white)),
+    color-mix(in oklab, var(--brand-lamp) 25%, transparent)
+  );
+  opacity: calc(0.6 * var(--on));
+}
+/* One room is always lit, so the house never looks empty. */
+.upper .floor + .room,
+.world .room.picked {
+  --on: 1;
+}
+.world .room.picked::after {
+  opacity: 1;
+}
+
+.linen {
+  background: color-mix(in oklab, var(--brand-off-white) 92%, var(--brand-sand));
+}
+.pillow {
+  background: var(--brand-off-white);
+}
+.linen.south,
+.pillow.south {
+  background: color-mix(in oklab, var(--brand-stone) 85%, var(--brand-sand));
+}
+.linen.east,
+.pillow.east {
+  background: color-mix(in oklab, var(--brand-stone) 65%, var(--brand-taupe));
+}
+.walnut {
+  background: color-mix(in oklab, var(--wood) 44%, var(--brand-charcoal));
+}
+.walnut.south,
+.walnut.east {
+  background: var(--oak-dark);
+}
+.sofa {
+  background: color-mix(in oklab, var(--brand-sand) 85%, var(--brand-taupe));
+}
+.sofa.south {
+  background: color-mix(in oklab, var(--brand-sand) 40%, var(--brand-taupe));
+}
+.sofa.east {
+  background: var(--brand-taupe);
+}
+
+/* A glass roof in a light frame. Closed, a solid one covers it. */
+.slab.top {
+  border: 7px solid var(--plaster);
+  background: linear-gradient(
+    118deg,
+    color-mix(in oklab, var(--brand-off-white) 45%, transparent),
+    color-mix(in oklab, var(--brand-off-white) 14%, transparent) 30% 55%,
+    color-mix(in oklab, var(--brand-off-white) 36%, transparent) 64%,
+    color-mix(in oklab, var(--brand-off-white) 14%, transparent) 72%
+  );
+}
+.slab.top::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: var(--plaster);
+  opacity: var(--closed);
+  transition: opacity var(--duration-slower) var(--ease-standard);
+}
+.world .roof .slab {
+  opacity: var(--roofed);
+  transition: opacity var(--duration-slow) var(--ease-standard);
+}
+.slab.south {
+  background: var(--plaster-south);
+}
+.slab.east {
+  background: var(--plaster-east);
+}
+.solar,
+.unit {
+  background: var(--brand-night);
+}
+.solar {
+  background:
+    linear-gradient(color-mix(in oklab, var(--brand-off-white) 18%, transparent) 1px, transparent 1px) 0 0 / 100% 16px,
+    var(--brand-night);
+}
+.unit.top {
+  background: var(--brand-charcoal);
+}
+.world .solar,
+.world .unit {
+  opacity: calc(var(--closed) * var(--roofed));
+  transition: opacity var(--duration-slower) var(--ease-standard);
+}
+
+/* --- The size of the house in its half ------------------------------------------------------- */
+
+@media (min-width: 1500px) and (min-height: 760px) {
+  .screen {
+    --size: 0.93;
+  }
+}
+@media (min-width: 1800px) and (min-height: 860px) {
+  .screen {
+    --size: 1.14;
+  }
+}
+
+/* A phone and a tablet show the form only: no house, and the light comes from above. */
+@media (max-width: 1099px) {
+  .stage {
+    display: none;
+  }
+  .sky::before {
+    left: -10%;
+    top: -60%;
+    width: 120%;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--brand-taupe) 42%, transparent), transparent);
+  }
+}
+
+/* globals.css already cuts every duration. This also removes the waits between the steps. */
+@media (prefers-reduced-motion: reduce) {
+  .world,
+  .world * {
+    animation: none;
+  }
+  .screen {
+    --wait-low: 0ms !important;
+    --wait-high: 0ms !important;
+  }
+  .world .room {
+    transition-delay: 0s !important;
+  }
+}
+
+/* --- The glass card with the form ------------------------------------------------------------- */
+
+.card {
+  --accent: var(--brand-sand);
+  --accent-muted: color-mix(in oklab, var(--brand-sand) 25%, transparent);
+  --surface-1: var(--brand-charcoal);
+  --surface-2: color-mix(in oklab, var(--brand-night) 34%, transparent);
+  --surface-3: color-mix(in oklab, var(--brand-off-white) 20%, transparent);
+  --surface-hover: color-mix(in oklab, var(--brand-off-white) 12%, transparent);
+  /* The normal red is too dark to read on this glass. */
+  --destructive: color-mix(in oklab, var(--brand-sunset) 65%, var(--brand-off-white));
+  --card: var(--surface-2);
+  --card-foreground: var(--foreground);
+  border: 1px solid color-mix(in oklab, var(--brand-sand) 30%, transparent);
+  background:
+    linear-gradient(150deg, color-mix(in oklab, var(--brand-off-white) 13%, transparent), transparent 45%),
+    color-mix(in oklab, var(--background) 76%, transparent);
+  backdrop-filter: blur(20px) saturate(1.25);
+}
+
+/* The form has a half of its own on a wide window, so it needs no glass. */
+@media (min-width: 1100px) {
+  .card {
+    border-color: transparent;
+    background: none;
+    backdrop-filter: none;
+  }
+}
+
+/* The long form of a new account fits a laptop with no scrolling: lower fields, and on a low
+   window the whole card is a little smaller. */
+@media (min-width: 1100px) {
+  .tight {
+    --field-h: calc(var(--spacing) * 10);
+  }
+}
+@media (min-width: 1100px) and (max-height: 860px) {
+  .tight {
+    zoom: 0.92;
+  }
+}
+@media (min-width: 1100px) and (max-height: 765px) {
+  .tight {
+    zoom: 0.86;
+  }
+}
+@media (min-width: 1100px) and (max-height: 740px) {
+  .tight {
+    zoom: 0.78;
+  }
+}
+@media (min-width: 1100px) and (max-height: 675px) {
+  .tight {
+    zoom: 0.74;
+  }
+}

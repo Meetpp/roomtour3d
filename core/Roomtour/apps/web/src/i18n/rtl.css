@@ -1,0 +1,120 @@
+/*
+ * Arabic goes from right to left (F16). A screen that has "left" and "right" in its classes gets the other
+ * side here, so the screen itself needs no change. Every rule starts with [dir="rtl"]: nothing in this file
+ * touches English or Spanish.
+ */
+
+/* An arrow that means "next" or "back" points the other way. The calendar turns its own arrows. */
+[dir="rtl"]
+  :is(
+    .lucide-arrow-right,
+    .lucide-arrow-left,
+    .lucide-chevron-right,
+    .lucide-chevron-left,
+    .lucide-log-out,
+    .lucide-panel-left-close,
+    .lucide-panel-left-open
+  ):not([data-slot="calendar"] *) {
+  scale: -1 1;
+}
+[dir="rtl"] .group-hover\/submit\:translate-x-1 {
+  --tw-translate-x: calc(var(--spacing) * -1);
+}
+
+/* The pill that slides to the selected side, and the dot of a switch. */
+[dir="rtl"] .left-1 {
+  right: var(--spacing);
+  left: auto;
+}
+[dir="rtl"] .translate-x-full {
+  --tw-translate-x: -100%;
+}
+[dir="rtl"] [data-slot="switch-thumb"][data-checked] {
+  --tw-translate-x: calc(-100% + 2px);
+}
+
+/* The side of a text, and a part that goes to the end of its row. */
+[dir="rtl"] :is(.text-left, .sm\:text-left) {
+  text-align: start;
+}
+[dir="rtl"] :is(.text-right, .sm\:text-right) {
+  text-align: end;
+}
+[dir="rtl"] .ml-auto {
+  margin-right: auto;
+  margin-left: 0;
+}
+[dir="rtl"] .mr-auto {
+  margin-right: 0;
+  margin-left: auto;
+}
+[dir="rtl"] :is(ul, ol).pl-5 {
+  padding-right: calc(var(--spacing) * 5);
+  padding-left: 0;
+}
+
+/* The icon in front of a text field. */
+[dir="rtl"] svg.pointer-events-none.left-4 {
+  right: calc(var(--spacing) * 4);
+  left: auto;
+}
+[dir="rtl"] svg.pointer-events-none.left-3 {
+  right: calc(var(--spacing) * 3);
+  left: auto;
+}
+
+/* A text field. An email, a size such as 12'2" and a phone number read from left to right in it. */
+[dir="rtl"] input[data-slot="input"] {
+  unicode-bidi: plaintext;
+}
+[dir="rtl"] input[data-slot="input"]:not(.text-center) {
+  text-align: right;
+}
+[dir="rtl"] input:is(.pl-9, .pl-10, .pl-11) {
+  padding-right: calc(var(--spacing) * 11);
+  padding-left: calc(var(--spacing) * 4);
+}
+/* Each line of a longer text goes in the direction of its own language. */
+[dir="rtl"] textarea {
+  unicode-bidi: plaintext;
+}
+/* The eye of a password. */
+[dir="rtl"] input.pr-12 {
+  padding-left: calc(var(--spacing) * 12);
+}
+[dir="rtl"] input.pr-12 ~ .right-1 {
+  right: auto;
+  left: var(--spacing);
+}
+
+/* The button that closes a dialog stands at the end, not on the title. */
+[dir="rtl"] [data-slot="dialog-content"] > .absolute.right-2 {
+  right: auto;
+  left: calc(var(--spacing) * 2);
+}
+[dir="rtl"] [data-slot="sheet-content"] > .absolute.right-3 {
+  right: auto;
+  left: calc(var(--spacing) * 3);
+}
+[dir="rtl"] [data-slot="dialog-content"] :is(.pr-8, .pr-10):not(input, select, button) {
+  padding-right: 0;
+  padding-left: calc(var(--spacing) * 10);
+}
+
+/* On a wide screen, a message must not lie on the side menu, and the card "I'm interested" not on the panel. */
+@media (min-width: 40rem) {
+  [dir="rtl"] .sm\:right-8 {
+    right: auto;
+    left: calc(var(--spacing) * 8);
+  }
+  [dir="rtl"] [data-slot="toast-viewport"]:not(.sm\:mx-auto) {
+    right: auto;
+    left: calc(var(--spacing) * 4);
+  }
+}
+
+/* The line between the steps of the approval page. */
+[dir="rtl"] .left-5.w-px {
+  left: auto;
+  right: calc(var(--spacing) * 5);
+}

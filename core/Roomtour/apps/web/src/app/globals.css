@@ -1,0 +1,597 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------------------------------------------------------------------------
+   Top Table design tokens.
+
+   The look is modelled on Google Flow: a black canvas, soft raised grey
+   surfaces, pill shaped controls, a white primary action and one olive accent.
+
+   Never write a raw colour in a component. Use a token from this file.
+   The rules are in DESIGN.md at the root of the repo.
+--------------------------------------------------------------------------- */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-sans);
+
+  /* Elevation ladder. surface-1 sits on the canvas, surface-3 is highest. */
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-hover: var(--surface-hover);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-brand-sand: var(--brand-sand);
+  --color-accent-muted: var(--accent-muted);
+  --color-accent-2: var(--accent-2);
+  --color-accent-2-foreground: var(--accent-2-foreground);
+  --color-accent-2-muted: var(--accent-2-muted);
+  --color-accent-3: var(--accent-3);
+  --color-accent-3-foreground: var(--accent-3-foreground);
+  --color-accent-3-muted: var(--accent-3-muted);
+
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Flow uses generous corners. --radius is the base; everything derives. */
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.25);
+  --radius-2xl: calc(var(--radius) * 1.5);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2.5);
+
+  /* Raised panels. Flow leans on large, soft, almost black shadows. */
+  --shadow-raised: 0 1px 2px 0 oklch(0 0 0 / 0.3), 0 2px 8px -2px oklch(0 0 0 / 0.35);
+  --shadow-overlay: 0 8px 32px -8px oklch(0 0 0 / 0.55), 0 2px 8px -2px oklch(0 0 0 / 0.4);
+  --shadow-float: 0 16px 48px -12px oklch(0 0 0 / 0.65);
+
+  /* ---- Motion -------------------------------------------------------
+     Flow moves quickly and settles. Nothing bounces, nothing drifts.
+     Use a duration token and an ease token. Never invent a number. */
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+
+  --duration-instant: 90ms;
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+  --duration-slower: 480ms;
+
+  --animate-fade-in: fade-in var(--duration-base) var(--ease-standard) both;
+  --animate-rise: rise var(--duration-slow) var(--ease-emphasized) both;
+  --animate-pop: pop var(--duration-base) var(--ease-emphasized) both;
+  --animate-slide-right: slide-right var(--duration-slow) var(--ease-emphasized) both;
+  /* The names in the menu, when it opens. */
+  --animate-rail-name: slide-right var(--duration-base) var(--ease-standard) var(--duration-instant) backwards;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-spark: spark var(--duration-slower) var(--ease-standard) both;
+  --animate-twinkle: twinkle 1.4s var(--ease-standard) infinite both;
+  --animate-scan: scan 2.8s var(--ease-standard) infinite alternate;
+  --animate-fill: fill 1.8s var(--ease-standard) infinite;
+  --animate-fill-counter: fill-counter 1.8s var(--ease-standard) infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* The entrance for content: a short lift, never a long slide. */
+  @keyframes rise {
+    from { opacity: 0; transform: translate3d(0, 12px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes slide-right {
+    from { opacity: 0; transform: translate3d(-12px, 0, 0); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* The text that fills while a screen loads (fill-loader.tsx). The window slides in
+     and its content slides back by the same amount, so the letters stand still. */
+  @keyframes fill {
+    0% { transform: translate3d(-100%, 0, 0); opacity: 1; }
+    70%, 85% { transform: translate3d(0, 0, 0); opacity: 1; }
+    100% { transform: translate3d(0, 0, 0); opacity: 0; }
+  }
+
+  @keyframes fill-counter {
+    0% { transform: translate3d(100%, 0, 0); }
+    70%, 100% { transform: translate3d(0, 0, 0); }
+  }
+
+  /* One spark of the magic button (magic-button.tsx). It flies to --spark-x and --spark-y. */
+  @keyframes spark {
+    0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.2); }
+    20%, 65% { opacity: 1; }
+    100% { opacity: 0; transform: translate3d(var(--spark-x), var(--spark-y), 0) scale(1) rotate(90deg); }
+  }
+
+  /* A loading indicator: a star that lights up and goes out. */
+  @keyframes scan {
+    from { transform: translateY(0); }
+    to { transform: translateY(120px); }
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1) rotate(45deg); }
+  }
+
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+
+  /* Shell measurements, so every screen lines up. */
+  --spacing-sidebar: 17rem;
+  --spacing-sidebar-collapsed: 4.5rem;
+  --spacing-topbar: 4rem;
+  --spacing-appbar: 4rem;
+  --spacing-control: 2.5rem;
+  --spacing-content: 80rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Materials for the 3D home.
+
+   These are the only coloured tokens in the system, and they are NOT part of
+   the interface. The chrome stays monochrome with one olive accent; this is the
+   model a person looks at, the way an architect's render is coloured while the
+   software around it is grey.
+
+   They do not change between light and dark. An oak floor is oak in both: the
+   model is a thing on the canvas, not a surface of the canvas. That also keeps
+   the scene out of the trap where a themed colour inverts and the render goes
+   black. See DESIGN.md section 10.
+   --------------------------------------------------------------------------- */
+:root {
+  --mat-wall: oklch(0.9 0.012 85);
+  --mat-wall-shaded: oklch(0.82 0.014 80);
+  --mat-floor-warm: oklch(0.68 0.075 62);
+  --mat-floor-cool: oklch(0.8 0.012 230);
+  --mat-floor-soft: oklch(0.74 0.035 40);
+  --mat-glass: oklch(0.88 0.065 215);
+  --mat-sky: oklch(0.95 0.028 235);
+  --mat-bounce: oklch(0.62 0.045 70);
+  --mat-key: oklch(0.98 0.015 85);
+}
+
+:root {
+  --radius: 1rem;
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.1908 0.0038 286.1);
+
+  --surface-1: oklch(0.9777 0.0021 286.1);
+  --surface-2: oklch(0.9555 0.0028 286.1);
+  --surface-3: oklch(0.9288 0.0033 286.1);
+  --surface-hover: oklch(0 0 0 / 0.05);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.1908 0.0038 286.1);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.1908 0.0038 286.1);
+
+  --primary: oklch(0.1908 0.0038 286.1);
+  --primary-foreground: oklch(1 0 0);
+
+  --secondary: oklch(0.9555 0.0028 286.1);
+  --secondary-foreground: oklch(0.1908 0.0038 286.1);
+
+  --muted: oklch(0.9555 0.0028 286.1);
+  --muted-foreground: oklch(0.4949 0.0064 286.1);
+
+  --accent: oklch(0.5 0.055 119);
+  --accent-foreground: oklch(1 0 0);
+  --accent-muted: oklch(0.5 0.055 119 / 0.12);
+  --accent-2: oklch(0.5729 0.1944 320.8);
+  --accent-2-foreground: oklch(1 0 0);
+  --accent-2-muted: oklch(0.5729 0.1944 320.8 / 0.12);
+  --accent-3: oklch(0.5482 0.1942 259.5);
+  --accent-3-foreground: oklch(1 0 0);
+  --accent-3-muted: oklch(0.5482 0.1942 259.5 / 0.12);
+
+  --destructive: oklch(0.5771 0.2152 27.33);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.5486 0.1266 150.2);
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.6632 0.1288 62.5);
+  --warning-foreground: oklch(1 0 0);
+
+  --border: oklch(0 0 0 / 0.1);
+  --border-strong: oklch(0 0 0 / 0.18);
+  --input: oklch(0 0 0 / 0.14);
+  --ring: oklch(0.5 0.055 119);
+
+  --chart-1: oklch(0.52 0.102 120);
+  --chart-2: oklch(0.5482 0.1942 259.5);
+  --chart-3: oklch(0.6632 0.1288 62.5);
+  --chart-4: oklch(0.5729 0.1944 320.8);
+  --chart-5: oklch(0.5486 0.1266 150.2);
+
+  --sidebar: oklch(0.955 0.013 119);
+  --sidebar-foreground: oklch(0.1908 0.0038 286.1);
+  --sidebar-primary: oklch(0.1908 0.0038 286.1);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.9288 0.0033 286.1);
+  --sidebar-accent-foreground: oklch(0.1908 0.0038 286.1);
+  --sidebar-border: oklch(0 0 0 / 0.1);
+  --sidebar-ring: oklch(0.5 0.055 119);
+}
+
+/* ---------------------------------------------------------------------------
+   Dark is the real design. Light is a correct counterpart, not the reference.
+--------------------------------------------------------------------------- */
+
+.dark {
+  --background: oklch(0 0 0);
+  --foreground: oklch(0.922 0 0);
+
+  --surface-1: oklch(0.2297 0.0041 286.1);
+  --surface-2: oklch(0.2686 0.0045 286.1);
+  --surface-3: oklch(0.3092 0.0048 286.1);
+  --surface-hover: oklch(1 0 0 / 0.08);
+
+  --card: oklch(0.2297 0.0041 286.1);
+  --card-foreground: oklch(0.922 0 0);
+  --popover: oklch(0.2686 0.0045 286.1);
+  --popover-foreground: oklch(0.922 0 0);
+
+  /* The primary action is a white pill with black text, as in Flow. */
+  --primary: oklch(1 0 0);
+  --primary-foreground: oklch(0 0 0);
+
+  --secondary: oklch(0.2686 0.0045 286.1);
+  --secondary-foreground: oklch(0.922 0 0);
+
+  --muted: oklch(0.2686 0.0045 286.1);
+  --muted-foreground: oklch(0.6534 0.0056 286.1);
+
+  --accent: oklch(0.68 0.075 119);
+  --accent-foreground: oklch(0.16 0.02 119);
+  --accent-muted: oklch(0.68 0.075 119 / 0.16);
+  --accent-2: oklch(0.7446 0.1543 320.8);
+  --accent-2-foreground: oklch(0.17 0.045 320.8);
+  --accent-2-muted: oklch(0.7446 0.1543 320.8 / 0.18);
+  --accent-3: oklch(0.7182 0.1382 259.5);
+  --accent-3-foreground: oklch(0.16 0.042 259.5);
+  --accent-3-muted: oklch(0.7182 0.1382 259.5 / 0.18);
+
+  --destructive: oklch(0.6368 0.2078 25.33);
+  --destructive-foreground: oklch(0.985 0 0);
+  --success: oklch(0.7049 0.1528 150.2);
+  --success-foreground: oklch(0.16 0.04 150.2);
+  --warning: oklch(0.7853 0.1416 75.7);
+  --warning-foreground: oklch(0.18 0.04 75.7);
+
+  --border: oklch(1 0 0 / 0.1);
+  --border-strong: oklch(1 0 0 / 0.18);
+  --input: oklch(1 0 0 / 0.14);
+  --ring: oklch(0.68 0.075 119);
+
+  --chart-1: oklch(0.6 0.1 120);
+  --chart-2: oklch(0.6726 0.1382 259.5);
+  --chart-3: oklch(0.7853 0.1416 75.7);
+  --chart-4: oklch(0.6829 0.1544 320.8);
+  --chart-5: oklch(0.7049 0.1528 150.2);
+
+  --sidebar: oklch(0.175 0.012 119);
+  --sidebar-foreground: oklch(0.922 0 0);
+  --sidebar-primary: oklch(1 0 0);
+  --sidebar-primary-foreground: oklch(0 0 0);
+  --sidebar-accent: oklch(0.2686 0.0045 286.1);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 0.1);
+  --sidebar-ring: oklch(0.68 0.075 119);
+}
+
+/* ---------------------------------------------------------------------------
+   The Room Tour 3D brand palette, for the landing page (/home-2) and the logo only.
+
+   The landing scene reads --brand-* for its materials and lights. A landing
+   element sits inside .brand-page, which points the interface roles at the
+   brand, so every shadcn component follows it with no class of its own.
+   --------------------------------------------------------------------------- */
+:root {
+  --brand-off-white: #f6f5ee;
+  --brand-charcoal: #35332f;
+  --brand-olive: #747c5b;
+  --brand-sand: #d5c6a9;
+  --brand-taupe: #aa957c;
+  --brand-stone: #d9d8cf;
+  /* Light and water in the 3D scene. Never used in the interface. */
+  --brand-lamp: #ffb866;
+  --brand-dusk: #8fa3b8;
+  --brand-night: #14161a;
+  --brand-sky: #5f92c2;
+  --brand-haze: #d3dfe6;
+  --brand-sunset: #e8854a;
+  --brand-leaf: #6f8c3c;
+}
+
+.brand-page {
+  color-scheme: dark;
+  --background: color-mix(in oklab, var(--brand-charcoal) 55%, var(--brand-night));
+  --foreground: var(--brand-off-white);
+  --muted: var(--brand-charcoal);
+  --muted-foreground: var(--brand-stone);
+  --primary: var(--brand-off-white);
+  --primary-foreground: var(--brand-charcoal);
+  --input: var(--brand-taupe);
+  --border: var(--brand-taupe);
+  --ring: var(--brand-sand);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* A phone on its side: the height is the problem, not the width. */
+@custom-variant short (@media (max-height: 30rem));
+
+/* A text card on the landing scene: solid and light, so it stands out in every view. */
+.brand-card {
+  color-scheme: light;
+  --background: var(--brand-off-white);
+  --foreground: var(--brand-charcoal);
+  --muted-foreground: color-mix(in oklab, var(--brand-charcoal) 85%, var(--brand-off-white));
+  --primary: var(--brand-charcoal);
+  --primary-foreground: var(--brand-off-white);
+  --ring: var(--brand-charcoal);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* A thing you can click shows the pointer. Tailwind leaves buttons with the arrow. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="checkbox"]:not([aria-disabled="true"]),
+  [role="radio"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]),
+  input:is([type="checkbox"], [type="radio"], [type="file"]):not(:disabled),
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  /* Flow sets headings tight and large. */
+  h1,
+  h2,
+  h3 {
+    @apply font-medium tracking-tight;
+  }
+
+  ::selection {
+    background: var(--accent-muted);
+  }
+
+  /* A thin, surface coloured scrollbar, so panels keep their shape. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface-3) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--surface-3);
+    border-radius: 9999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+@layer base {
+  /*
+   * Someone who asks their system for less motion gets none of ours.
+   * This is not optional and it is not a nicety: motion can cause nausea
+   * and migraine. Never override it in a component.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  /*
+   * Stagger a short list in. Set --stagger-index on each child.
+   * Six items at most: after that the last one feels late.
+   */
+  .stagger > * {
+    animation: var(--animate-rise);
+    animation-delay: calc(var(--stagger-index, 0) * 45ms);
+  }
+
+  /* A card that answers the pointer. Transform and opacity only. */
+  .interactive {
+    transition-property: transform, opacity, background-color, border-color, box-shadow;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-standard);
+    will-change: transform;
+  }
+
+  .interactive:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .interactive:active {
+    transform: translate3d(0, 0, 0) scale(0.99);
+    transition-duration: var(--duration-instant);
+  }
+
+  /* A faint drawing-sheet grid of dots, behind a picture of a home. */
+  .blueprint {
+    background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* The loading sweep for a skeleton, built from surface tokens. */
+  .shimmer {
+    background-image: linear-gradient(
+      90deg,
+      var(--surface-2) 0%,
+      var(--surface-3) 50%,
+      var(--surface-2) 100%
+    );
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+
+  /* The raised, rounded panel Flow uses for the composer and its cards. */
+  .panel {
+    background-color: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-raised);
+  }
+
+  /* The floating element that sits above the canvas, like the goal composer. */
+  .panel-float {
+    background-color: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-3xl);
+    box-shadow: var(--shadow-float);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   The theme ripple. The new theme shows inside a circle that grows from the
+   toggle, over the old one, so the page is never blank. Set by theme-ripple.ts.
+   clip-path is used on purpose: it moves no layout.
+--------------------------------------------------------------------------- */
+[data-theme-ripple]::view-transition-old(root),
+[data-theme-ripple]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+[data-theme-ripple]::view-transition-new(root) {
+  animation: theme-ripple var(--duration-slower) var(--ease-standard) both;
+}
+
+@keyframes theme-ripple {
+  from { clip-path: circle(0 at var(--ripple-x) var(--ripple-y)); }
+  to { clip-path: circle(var(--ripple-radius) at var(--ripple-x) var(--ripple-y)); }
+}
+
+/* ---------------------------------------------------------------------------
+   From "Make magic" to the plan. The home fades out while the plan page rises in.
+   Only a navigation with the transition type "magic" has it (app/check/page.tsx).
+--------------------------------------------------------------------------- */
+/* The old picture fades over the new one, so the bar and the menu, the same in both, stay still. */
+html:active-view-transition-type(magic)::view-transition-old(root) {
+  z-index: 1;
+  mix-blend-mode: normal;
+  animation-duration: var(--duration-slower);
+  animation-timing-function: var(--ease-standard);
+}
+
+html:active-view-transition-type(magic)::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+
+::view-transition-new(.magic-enter) {
+  animation: magic-enter var(--duration-slower) var(--ease-emphasized) both;
+}
+
+@keyframes magic-enter {
+  from { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:active-view-transition-type(magic)::view-transition-group(*),
+  html:active-view-transition-type(magic)::view-transition-old(*),
+  html:active-view-transition-type(magic)::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* A toast sits above the app bar of a phone, and never covers it. */
+@media (width < 48rem) {
+  body:has([data-slot="app-bar"]) [data-slot="toast-viewport"] {
+    bottom: calc(var(--spacing-appbar) + 1rem);
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "team-top-table",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node tools/setup.mjs",
+    "check:design": "node tools/check-design-sync.mjs"
+  }
+}
