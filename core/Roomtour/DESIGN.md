@@ -110,7 +110,7 @@ Three accents, and they are a **set of categories**, not a set of decorations.
 
 **Do not add a new colour token.** If a feature seems to need one, it does not. Use a role
 above, or one of the five `chart-*` ramp colours for a chart series. If you are certain,
-that is a change to this file and needs Abhishek.
+that is a change to this file and needs Meet.
 
 ### The one exception: materials in the 3D home
 
@@ -120,7 +120,7 @@ grey, and that split is what keeps the app looking like a tool rather than a toy
 
 They are the **only** coloured tokens in the system, they are for Three.js materials only,
 and they are the same in light and dark, because an oak floor is oak in both. **Never use a
-`--mat-*` token in a component**, and never add another one without Abhishek. Section 10 has
+`--mat-*` token in a component**, and never add another one without Meet. Section 10 has
 the rest.
 
 ---
@@ -386,7 +386,7 @@ missing and the build still passes while the page renders with no styles at all.
 ## 12. If a rule blocks you
 
 Do not quietly break it. Say so, build the nearest thing that follows the rules, and raise it:
-the tokens and this file belong to Abhishek, who owns the stack in `kb/05-tech-stack.md`.
+the tokens and this file belong to Meet, who owns the stack in `kb/05-tech-stack.md`.
 
 ---
 

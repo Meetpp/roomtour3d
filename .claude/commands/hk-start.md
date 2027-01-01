@@ -6,8 +6,8 @@ Feature: $ARGUMENTS (use capital letters: F1, not f1)
 
 1. Get the latest `main` (see "Share the work" in `CLAUDE.md`). Then read `kb/features/$ARGUMENTS.md`, `kb/04-api-contract.md`, `kb/05-tech-stack.md` and `kb/01-scope.md`. Check these points before you plan:
    - No card after the pull: stop. Tell me to ask Mukund to push it.
-   - No tech stack or no command to start the app: stop. Tell me to ask Abhishek to run `/hk-stack`.
-   - The API contract is not agreed: tell me which endpoints of this card Abhishek must confirm.
+   - No tech stack or no command to start the app: stop. Tell me to ask Meet to run `/hk-stack`.
+   - The API contract is not agreed: tell me which endpoints of this card Meet must confirm.
    - A Should or Could feature, while a Must feature has no tested walkthrough: warn me and wait.
 2. Read the walkthrough of each feature that this one needs.
 3. Give a plan of 10 lines at most: files, order, and the first small part that we can see working. List what is not clear in the card.

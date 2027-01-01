@@ -1,7 +1,7 @@
 # Monorepo scaffold
 
 - **Goal:** one code repo with a web app and an API that start together and talk to each other, ready for feature work.
-- **Owner:** hardikd-zignuts
+- **Owner:** Meet
 - **Status:** Done
 - **Updated:** 2026-12-25
 
@@ -16,7 +16,7 @@ docker-compose.yml    optional, runs both in containers
 ```
 
 ## Next steps
-1. Abhishek confirms `kb/05-tech-stack.md`, which now describes this stack.
+1. Meet confirms `kb/05-tech-stack.md`, which now describes this stack.
 2. The first pair that builds a feature follows the API contract in `kb/04-api-contract.md`.
 
 ## How to run or check it

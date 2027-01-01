@@ -144,7 +144,7 @@ const holesOf = (level: Level, r: Room, side: Side) => {
   });
 };
 
-/** The simple 3D view of this part. Hardik's 3D view replaces it later. */
+/** The simple 3D view of this part. Meet's 3D view replaces it later. */
 export class HomeView {
   private renderer: THREE.WebGLRenderer;
   private scene = new THREE.Scene();

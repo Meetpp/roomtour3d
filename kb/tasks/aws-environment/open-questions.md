@@ -3,9 +3,9 @@
 ## Open
 | # | Question | Why it matters | Who must answer | Proposed answer |
 |---|---|---|---|---|
-| 1 | Where does the web app run? | If it uses HTTPS, the browser refuses an API without HTTPS | Abhishek | Not decided. `.gitignore` in `develop` mentions Vercel |
-| 2 | Which domain name does the API get? | HTTPS needs it | Abhishek | A subdomain that the team controls |
-| 3 | Do we need a backup of the database? | It is on one machine only | Abhishek | One `pg_dump` before the demo |
+| 1 | Where does the web app run? | If it uses HTTPS, the browser refuses an API without HTTPS | Meet | Not decided. `.gitignore` in `develop` mentions Vercel |
+| 2 | Which domain name does the API get? | HTTPS needs it | Meet | A subdomain that the team controls |
+| 3 | Do we need a backup of the database? | It is on one machine only | Meet | One `pg_dump` before the demo |
 | 5 | When does `store.py` move from SQLite to PostgreSQL? | The API in `develop` still saves in SQLite | Dev | Before the first real data |
 
 ## Answered

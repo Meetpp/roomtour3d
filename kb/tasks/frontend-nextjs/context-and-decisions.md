@@ -17,22 +17,22 @@ Things to know before you continue:
 ## Decisions
 | # | Date | Decision | Why | Who |
 |---|---|---|---|---|
-| 1 | 2026-12-25 | Replace Vite with Next.js instead of adding Tailwind to Vite or running two web apps | One frontend for nine people. Two web apps in one monorepo confuse a hackathon team | Hardik |
-| 2 | 2026-12-25 | Web app moves from port 5173 to port 3000 | Next.js default. Changing it costs more than it gives | Hardik |
-| 3 | 2026-12-25 | Browser env names change from `VITE_` to `NEXT_PUBLIC_` | Next.js only exposes `NEXT_PUBLIC_`. The `VITE_` line in `CLAUDE.md` is now stale and Mukund must fix it | Hardik |
-| 4 | 2026-12-25 | Scaffold includes app shell, theme and a working health page | Pairs start from a real example, not an empty canvas | Hardik |
-| 5 | 2026-12-25 | The UI copies Google Flow: black canvas, raised grey surfaces, pill controls, white primary action | One clear reference stops nine people inventing nine styles | Hardik |
-| 6 | 2026-12-25 | Dark is the design, light is kept as a correct counterpart | Flow is dark only, but a demo may land on an unknown screen | Hardik |
-| 7 | 2026-12-25 | Monochrome plus one teal accent | Matches Flow and still gives the app an identity | Hardik |
-| 8 | 2026-12-25 | All 63 shadcn components installed up front | Nobody needs to stop and add one mid feature, and nobody hand rolls a dialog | Hardik |
-| 14 | 2026-12-25 | Three.js with React Three Fiber for the 3D view and the walk | It is the only mature React 3D stack, and r3f v9 supports React 19 | Hardik |
-| 15 | 2026-12-25 | The 3D scene reads its colours from the CSS tokens at runtime | A material cannot take a Tailwind class, and this keeps one source of truth for colour | Hardik |
-| 16 | 2026-12-25 | The walk is a guided room-to-room view, not free movement | It works with a thumb on a phone, which is how a buyer sees it | Hardik |
-| 10 | 2026-12-25 | The first UI is the real Room Tour 3D flow, not a placeholder grid | A placeholder shows an app nobody is building and gets thrown away | Hardik |
-| 11 | 2026-12-25 | The plan and the 3D view are drawn as SVG from one sample home | It shows real geometry before the 3D renderer exists, and both views stay in step | Hardik |
-| 12 | 2026-12-25 | No screen calls an invented endpoint | The API contract is not agreed. Sample data now, wired when Abhishek's contract lands | Hardik |
-| 13 | 2026-12-25 | Motion rules added to `DESIGN.md`: duration and ease tokens, transform and opacity only, reduced motion never overridden | Nine people animating by feel gives nine different apps, and motion harms some people | Hardik |
-| 9 | 2026-12-25 | `DESIGN.md` copied into both repos, kept identical by `npm run check:design` | An agent finds it wherever it works; the check stops the two copies drifting | Hardik |
+| 1 | 2026-12-25 | Replace Vite with Next.js instead of adding Tailwind to Vite or running two web apps | One frontend for nine people. Two web apps in one monorepo confuse a hackathon team | Meet |
+| 2 | 2026-12-25 | Web app moves from port 5173 to port 3000 | Next.js default. Changing it costs more than it gives | Meet |
+| 3 | 2026-12-25 | Browser env names change from `VITE_` to `NEXT_PUBLIC_` | Next.js only exposes `NEXT_PUBLIC_`. The `VITE_` line in `CLAUDE.md` is now stale and Mukund must fix it | Meet |
+| 4 | 2026-12-25 | Scaffold includes app shell, theme and a working health page | Pairs start from a real example, not an empty canvas | Meet |
+| 5 | 2026-12-25 | The UI copies Google Flow: black canvas, raised grey surfaces, pill controls, white primary action | One clear reference stops nine people inventing nine styles | Meet |
+| 6 | 2026-12-25 | Dark is the design, light is kept as a correct counterpart | Flow is dark only, but a demo may land on an unknown screen | Meet |
+| 7 | 2026-12-25 | Monochrome plus one teal accent | Matches Flow and still gives the app an identity | Meet |
+| 8 | 2026-12-25 | All 63 shadcn components installed up front | Nobody needs to stop and add one mid feature, and nobody hand rolls a dialog | Meet |
+| 14 | 2026-12-25 | Three.js with React Three Fiber for the 3D view and the walk | It is the only mature React 3D stack, and r3f v9 supports React 19 | Meet |
+| 15 | 2026-12-25 | The 3D scene reads its colours from the CSS tokens at runtime | A material cannot take a Tailwind class, and this keeps one source of truth for colour | Meet |
+| 16 | 2026-12-25 | The walk is a guided room-to-room view, not free movement | It works with a thumb on a phone, which is how a buyer sees it | Meet |
+| 10 | 2026-12-25 | The first UI is the real Room Tour 3D flow, not a placeholder grid | A placeholder shows an app nobody is building and gets thrown away | Meet |
+| 11 | 2026-12-25 | The plan and the 3D view are drawn as SVG from one sample home | It shows real geometry before the 3D renderer exists, and both views stay in step | Meet |
+| 12 | 2026-12-25 | No screen calls an invented endpoint | The API contract is not agreed. Sample data now, wired when Meet's contract lands | Meet |
+| 13 | 2026-12-25 | Motion rules added to `DESIGN.md`: duration and ease tokens, transform and opacity only, reduced motion never overridden | Nine people animating by feel gives nine different apps, and motion harms some people | Meet |
+| 9 | 2026-12-25 | `DESIGN.md` copied into both repos, kept identical by `npm run check:design` | An agent finds it wherever it works; the check stops the two copies drifting | Meet |
 
 ## Tried and dropped
 - In `globals.css`, do not put the `.dark` block above `:root`. They have the same specificity,
@@ -61,8 +61,8 @@ Things to know before you continue:
 ## Change log
 _Newest first. One line for each change: date, who, what._
 
-- 2026-12-25, Hardik, 3D renderer added to the view and walk screens, with the 3D rules in DESIGN.md section 10.
-- 2026-12-25, Hardik, Room Tour 3D flow built: my homes, upload, check, 3D view, walk, outside. Motion rules added to DESIGN.md. App renamed to Room Tour 3D.
-- 2026-12-25, Hardik, Design system added: Flow style tokens, 63 shadcn components, app shell, `/design` page, `DESIGN.md` in both repos.
-- 2026-12-25, Hardik, Next.js 16.5.3 + Tailwind 4.3.3 + shadcn/ui in place. `npm run check` and `npm run build` pass. Home, health and theme checked in a browser.
-- 2026-12-25, Hardik, Task folder created. Design agreed: Next.js replaces Vite.
+- 2026-12-25, Meet, 3D renderer added to the view and walk screens, with the 3D rules in DESIGN.md section 10.
+- 2026-12-25, Meet, Room Tour 3D flow built: my homes, upload, check, 3D view, walk, outside. Motion rules added to DESIGN.md. App renamed to Room Tour 3D.
+- 2026-12-25, Meet, Design system added: Flow style tokens, 63 shadcn components, app shell, `/design` page, `DESIGN.md` in both repos.
+- 2026-12-25, Meet, Next.js 16.5.3 + Tailwind 4.3.3 + shadcn/ui in place. `npm run check` and `npm run build` pass. Home, health and theme checked in a browser.
+- 2026-12-25, Meet, Task folder created. Design agreed: Next.js replaces Vite.

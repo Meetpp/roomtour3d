@@ -1,7 +1,7 @@
 # Workspace setup
 
 - **Goal:** one root repo for knowledge and task tracking, and a separate code repo that each person clones with `npm run setup`.
-- **Owner:** hardikd-zignuts
+- **Owner:** Meet
 - **Status:** Doing
 - **Updated:** 2026-12-25
 

@@ -1,7 +1,7 @@
 # Frontend: move apps/web to Next.js
 
 - **Goal:** Replace the React + Vite web app with Next.js (App Router), Tailwind CSS and shadcn/ui, so the team builds every screen on one frontend stack.
-- **Owner:** hardikd-zignuts
+- **Owner:** Meet
 - **Status:** Doing
 - **Updated:** 2026-12-25
 
@@ -9,7 +9,7 @@
 Code repo, branch `frontend-nextjs`. Files: `apps/web/` (rewritten), root `package.json`, `docker-compose.yml`, `.env.example`.
 
 ## Next steps
-1. Abhishek confirms the stack change and the design system in `kb/05-tech-stack.md`.
+1. Meet confirms the stack change and the design system in `kb/05-tech-stack.md`.
 2. Tell the team the web app is on port 3000 now, not 5173.
 3. Build the first feature screen using `DESIGN.md` and `/design`.
 

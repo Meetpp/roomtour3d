@@ -114,7 +114,7 @@ def save_plan(at: ProjectAccess = Depends(ProjectFor(Action.EDIT_PLAN))):
 - The role is on `memberships`, not on `users`. One agent can work for two builders (still needs a change by Jaydev).
 - The home of an individual is a project with an `owner_user_id` and no business. Then one access rule works for everybody.
 
-### The endpoints (Abhishek must agree)
+### The endpoints (Meet must agree)
 
 | Endpoint | What it does |
 |---|---|
@@ -154,7 +154,7 @@ The answer never has the team, the email list or the leads in it.
 | Team page | Each person, their role, who invited them. "Invite people" opens `/invitations` of Jaydev |
 | "People and access" tab in a project | The access setting, the executives, the agents |
 | Share window | Copy the link, WhatsApp, warning if the project is private |
-| Shared page `/s/<key>` | No side menu. The 3D home of Hardik, watermark with project and referral code, "Estimate" label |
+| Shared page `/s/<key>` | No side menu. The 3D home of Meet, watermark with project and referral code, "Estimate" label |
 | Compare table, on the shared page | Two units, the same facts in the same order, a mark on the differences, "Not available" for a missing fact |
 
 All screens follow `DESIGN.md`: loading, empty and error states, dark first, and a check at 360 and 390 px.
@@ -162,7 +162,7 @@ Modules of other people show an "In work" page until they are ready.
 
 ## 5. Steps
 
-**F12, Friday 25 December, 6:15 PM.** Built with sample units, as Hardik and Harsh agreed ("start with mock").
+**F12, Friday 25 December, 6:15 PM.** Built with sample units, as Meet and Harsh agreed ("start with mock").
 It is on the page of the shared link, below the 3D home. No new endpoint and no new table. Tested together with
 `develop` of 6:02 PM (visits and requests from share links, by Dipali): 356 API tests, 60 web tests, the build,
 and Chrome on a laptop, a tablet width and 375 px. We made 17 wrong changes on purpose, and the tests found each one.
@@ -177,7 +177,7 @@ What we decided:
 What is open: the real units. Change only `buildingOf` in `src/features/F12/sample-units.ts`.
 
 **State on Friday 25 December, 5:35 PM.** Steps 1 to 6 work together with `develop` (sign-in and
-invitations of Jaydev, frame of Hardik, leads and activity of Dipali, rooms of Dev): 351 API tests, 41 web
+invitations of Jaydev, frame of Meet, leads and activity of Dipali, rooms of Dev): 351 API tests, 41 web
 tests, the build, and one walk through each role in Chrome (laptop and 375 px).
 A copy with 8 deliberate security mistakes: the tests found each one. Not tested on a real phone, and not on
 the hosted app.
@@ -190,8 +190,8 @@ and for the deployment.
 |---|---|---|---|
 | 1 | `permissions.py` and its tests. Merge it early, because three people need it | **Done** | Fri 4:30 PM |
 | 2 | Five tables, sample businesses | **Done** on the local database | Fri 5:30 PM |
-| 3 | Endpoints of F19 and their tests | **Done.** Abhishek must agree the endpoints | Fri 6:30 PM |
-| 4 | Side menu, blocked page, team page, "People and access", first shared page and share window | **Done.** Hardik says yes to the change in the shell | Fri 7:00 PM |
+| 3 | Endpoints of F19 and their tests | **Done.** Meet must agree the endpoints | Fri 6:30 PM |
+| 4 | Side menu, blocked page, team page, "People and access", first shared page and share window | **Done.** Meet says yes to the change in the shell | Fri 7:00 PM |
 | 5 | The real sign-in is connected. **First version on the hosted link** | Our merge into `develop`, and the server | Fri 7:30 PM |
 | | *Check 1 at 7:45 PM, dinner to 9:30 PM* | | |
 | 6 | F11: share window, shared page, private page, watermark, pictures of one room or all rooms | **Done** with the sample home. The real home comes when a project stores its rooms | Fri 11:00 PM |
@@ -211,7 +211,7 @@ and for the deployment.
 |---|---|
 | Sign-in of Jaydev | Sample people. A "view as" switch that works only on a laptop, never in production |
 | Project tables of Jaydev | The same tables on the local database |
-| 3D view of Hardik | The sample home that is in the repo |
+| 3D view of Meet | The sample home that is in the repo |
 | Sun and airflow of Dev | "Not available" in the table |
 
 ## 7. How we prove that it works
@@ -227,7 +227,7 @@ and for the deployment.
 | **Each endpoint of the API has a role check, or is on a short public list** | Finds an endpoint where a developer forgot the check. Tried on 25 December: it works with our FastAPI version |
 
 The last test is important. It covers the endpoints of the full team, not only ours.
-We ask Abhishek to add it to `npm run check` and to `SECURITY.md`.
+We ask Meet to add it to `npm run check` and to `SECURITY.md`.
 
 Automatic tests use only the local database, never the shared one.
 
@@ -236,16 +236,16 @@ Automatic tests use only the local database, never the shared one.
 | # | Problem | Effect | Solution | Who |
 |---|---|---|---|---|
 | 1 | **Solved by Jaydev:** the web app forwards `/api` to the API. Before: the web app is on `vercel.app`. If the API is on a different domain, the sign-in cookie is a third-party cookie | Safari on an iPhone blocks it. Sign-in works on a laptop and fails on the phone of a judge | The web app and the API on one domain, or the web app forwards `/api` to the API | Jaydev, Mangesh |
-| 2 | The API permits 120 requests a minute, and 10 sign-ins, for one IP address. Behind a proxy it sees only the address of the proxy | All users count as one person. **Seen in our own test:** about 10 people in one minute got "Too many requests" | Trust the proxy header, and use a higher limit for the demo | Abhishek, Mangesh |
+| 2 | The API permits 120 requests a minute, and 10 sign-ins, for one IP address. Behind a proxy it sees only the address of the proxy | All users count as one person. **Seen in our own test:** about 10 people in one minute got "Too many requests" | Trust the proxy header, and use a higher limit for the demo | Meet, Mangesh |
 | 3 | Several people make tables in one shared database from their own branches | The database setup of other laptops stops with an error | Each person uses the local database. Only `develop` changes the shared one | All |
-| 4 | The side menu has one fixed list, no phone version, and shows for each visitor | A buyer sees the menu of the team. On a phone it takes much of the screen | We change the shell in step 4 | Hardik |
+| 4 | The side menu has one fixed list, no phone version, and shows for each visitor | A buyer sees the menu of the team. On a phone it takes much of the screen | We change the shell in step 4 | Meet |
 | 5 | One plan makes all units, so two units have the same sizes | The simple comparison shows only a different price and floor. It looks weak in the demo | Add direction and sun (step 10). Ask Dev early | Dev |
 | 6 | We do not verify email addresses | A person can sign up with the email of someone else and open an "Only some people" link | Known limit for the hackathon. We say it if a judge asks | Mukund |
-| 7 | **Solved by Abhishek:** the database setting has one name, `DATABASE_URL` | | | |
+| 7 | **Solved by Meet:** the database setting has one name, `DATABASE_URL` | | | |
 | 8 | The API tests make and empty a database next to the one in `.env` | With the shared database in `.env`, tests run on the shared server, and two people disturb each other | Use a local database in `.env` for tests | All |
 | 9 | **Solved by the team:** the sign-in is in `develop`. Our migration is now number `0005`, after the `0004` of Dipali | | | |
 | 9b | Two endpoints of Dev use one shared builder key (`PUT /homes/{id}/settings`, `POST /homes/{id}/choices`) | They have no role check yet | `ProjectFor`, when a home belongs to a project | Dev, Harsh |
-| 10 | Two menus for each role: ours (from the sign-in) and the one of Hardik (from the address `/architect`, branch `feat/projects-hardik`) | One file conflicts: `app-shell.tsx` | **Joined and tested** on `roles-permissions-harsh`. His frame, logo and pages stay. A signed-in person gets the menu of their role, and "View as" shows only with no sign-in. His sample person leaves the menu. "Add a plan" opens his `/architect/add` for each role that can add a plan. The `/projects` page has the real data. His `/architect/projects` still exists: Hardik decides if it stays | Hardik, Harsh |
+| 10 | Two menus for each role: ours (from the sign-in) and the one of Meet (from the address `/architect`, branch `feat/projects-hardik`) | One file conflicts: `app-shell.tsx` | **Joined and tested** on `roles-permissions-harsh`. His frame, logo and pages stay. A signed-in person gets the menu of their role, and "View as" shows only with no sign-in. His sample person leaves the menu. "Add a plan" opens his `/architect/add` for each role that can add a plan. The `/projects` page has the real data. His `/architect/projects` still exists: Meet decides if it stays | Meet, Harsh |
 
 ## 9. For the demo
 
@@ -264,4 +264,4 @@ Automatic tests use only the local database, never the shared one.
 |---|---|---|---|
 | 1 | Can `memberships` hold one user in two organizations? | Jaydev | Our code reads the role in one place, so only that place changes |
 | 2 | Is our `projects` table good as the base of F17? | Jaydev | We use it. He can add fields |
-| 4 | Which home format: centimetres or metres? | Abhishek, Hardik | One small function reads the home, so only that function changes |
+| 4 | Which home format: centimetres or metres? | Meet | One small function reads the home, so only that function changes |

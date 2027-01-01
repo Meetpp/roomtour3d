@@ -1,7 +1,7 @@
 # 04. API contract
 
-- **Owner:** Abhishek. A change needs a message to the full team.
-- **Status:** F1 (plans) is built and waits for the OK of Hardik and Dev. The other endpoints are not in this file yet
+- **Owner:** Meet. A change needs a message to the full team.
+- **Status:** F1 (plans) is built and waits for the OK of Meet and Dev. The other endpoints are not in this file yet
 
 Copy this block for each endpoint:
 
@@ -42,7 +42,7 @@ Every feature that shows a home reads this JSON. The code is `apps/api/app/home_
 - `wallBlocks` and `furniture` are optional. An empty list means that we could not find them: use the rooms only. `PUT /plans/{id}/home` saves the full home, so send both lists back.
 - Room types: living, kitchen, dining, mainBedroom, bedroom, toilet, prayer, store, stairs, hall, balcony, other.
 
-| | Hardik's sample (`plan-to-home/sample.ts`) | Dev's homes (`F4-F8/home.ts`) |
+| | Meet's sample (`plan-to-home/sample.ts`) | Dev's homes (`F4-F8/home.ts`) |
 |---|---|---|
 | Unit | Centimetres: multiply by 100 | The same |
 | Room | Rectangle `x, y, width, depth` | Rectangle `x, y, w, d` |

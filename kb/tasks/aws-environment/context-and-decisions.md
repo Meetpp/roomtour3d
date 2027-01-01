@@ -11,12 +11,12 @@
 ## Decisions
 | # | Date | Decision | Why | Who |
 |---|---|---|---|---|
-| 1 | 2026-12-25 | PostgreSQL in Docker | Choice of the owner of the stack | Abhishek |
-| 2 | 2026-12-25 | One EC2 machine runs the API and the database | Choice of the owner of the stack | Abhishek |
-| 3 | 2026-12-25 | The database has no public port on the server | Only the API needs it | Claude, for Abhishek |
-| 4 | 2026-12-25 | PostgreSQL uses port 55432 on our own machines | Ports 5432 and 5433 were already in use on one of them | Claude, for Abhishek |
-| 5 | 2026-12-25 | The setting is `DATABASE_URL`, not `DB_URL` | The server and the sign-in branch already use this name | Abhishek |
-| 6 | 2026-12-25 | PostgreSQL only, through `db.py` and Alembic of the sign-in branch | One database setup for the whole API | Abhishek |
+| 1 | 2026-12-25 | PostgreSQL in Docker | Choice of the owner of the stack | Meet |
+| 2 | 2026-12-25 | One EC2 machine runs the API and the database | Choice of the owner of the stack | Meet |
+| 3 | 2026-12-25 | The database has no public port on the server | Only the API needs it | Claude, for Meet |
+| 4 | 2026-12-25 | PostgreSQL uses port 55432 on our own machines | Ports 5432 and 5433 were already in use on one of them | Claude, for Meet |
+| 5 | 2026-12-25 | The setting is `DATABASE_URL`, not `DB_URL` | The server and the sign-in branch already use this name | Meet |
+| 6 | 2026-12-25 | PostgreSQL only, through `db.py` and Alembic of the sign-in branch | One database setup for the whole API | Meet |
 | 7 | 2026-12-30 | One database on our machines: the local PostgreSQL on `localhost:5432` (database `postgres`), for the API on the laptop and in Docker. Replaces decision 4. The server keeps its own | The owner wants one database everywhere | Claude, for the owner |
 
 ## Tried and dropped

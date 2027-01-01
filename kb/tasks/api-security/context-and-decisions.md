@@ -10,9 +10,9 @@
 ## Decisions
 | # | Date | Decision | Why | Who |
 |---|---|---|---|---|
-| 1 | 2026-12-25 | Eight rules for the whole API now, the rest as team rules | The API has only `/health` today | Abhishek |
-| 2 | 2026-12-25 | No login or roles here | The branch `roles-permissions-harsh` is for that | Abhishek |
-| 3 | 2026-12-25 | Wrong input gives 400, not the 422 of FastAPI | The API contract says 400 | Abhishek, with Claude |
+| 1 | 2026-12-25 | Eight rules for the whole API now, the rest as team rules | The API has only `/health` today | Meet |
+| 2 | 2026-12-25 | No login or roles here | The branch `roles-permissions-harsh` is for that | Meet |
+| 3 | 2026-12-25 | Wrong input gives 400, not the 422 of FastAPI | The API contract says 400 | Meet, with Claude |
 
 ## Tried and dropped
 - `SlowAPIMiddleware`: in a test, 5 of 5 requests passed a limit of 3. It does not see the routes of an included router. We use the limiter of slowapi in our own middleware.

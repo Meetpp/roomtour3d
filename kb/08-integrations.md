@@ -1,6 +1,6 @@
 # 08. Integrations: one free option and one paid option
 
-- **Owner:** Abhishek
+- **Owner:** Meet
 - **Budget:** ₹5,000 for the team
 - **Prices checked:**
 

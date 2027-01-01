@@ -26,7 +26,7 @@ working tree, so they cannot see uncommitted files. That is the whole point of t
 check, so cloud was out.
 
 **2026-12-25 - Root repo pushes without asking; code repo does not.**
-Hardik gave standing permission for the root repo. `CLAUDE.md` rule 7 and
+Meet gave standing permission for the root repo. `CLAUDE.md` rule 7 and
 "Share the work" were changed to match. The code repo still needs a yes every time,
 because a bad push there costs a branch and a merge, not a doc edit.
 

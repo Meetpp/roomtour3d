@@ -1,7 +1,7 @@
 # Security rules
 
 **These rules are binding for every person and every agent that writes API code in this project.**
-If a rule blocks you, say so and ask Abhishek. Do not quietly break it.
+If a rule blocks you, say so and ask Meet. Do not quietly break it.
 
 ## What the API already does
 `apps/api/app/security.py` in the code repo applies these to every endpoint. Do not build them

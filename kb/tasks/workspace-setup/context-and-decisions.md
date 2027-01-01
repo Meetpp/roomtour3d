@@ -8,12 +8,12 @@
 ## Decisions
 | # | Date | Decision | Why | Who |
 |---|---|---|---|---|
-| 1 | 2026-12-25 | Product code is in CodeCommit, in `core/`. The root repo ignores it | The root repo is public and is for shared knowledge | hardikd-zignuts |
-| 2 | 2026-12-25 | Task notes and a code map in `kb/`, updated by Claude | A new session can continue the work | hardikd-zignuts |
+| 1 | 2026-12-25 | Product code is in CodeCommit, in `core/`. The root repo ignores it | The root repo is public and is for shared knowledge | Meet |
+| 2 | 2026-12-25 | Task notes and a code map in `kb/`, updated by Claude | A new session can continue the work | Meet |
 
 ## Tried and dropped
 - SSH without a key ID: CodeCommit needs the key ID as the user name.
 
 ## Change log
-- 2026-12-25, hardikd-zignuts: added `npm run setup`, the two-repo rules, task notes and the code map.
-- 2026-12-25, hardikd-zignuts: first commit in the code repo, the monorepo scaffold. Notes in `kb/tasks/monorepo-scaffold/`.
+- 2026-12-25, Meet: added `npm run setup`, the two-repo rules, task notes and the code map.
+- 2026-12-25, Meet: first commit in the code repo, the monorepo scaffold. Notes in `kb/tasks/monorepo-scaffold/`.

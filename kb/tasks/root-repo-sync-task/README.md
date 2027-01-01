@@ -1,7 +1,7 @@
 # Root repo sync task (hourly, hackathon days)
 
 - **Goal:** Every person's root-repo work reaches `main` by itself, about once an hour, so the nine of us stay in sync without remembering to push.
-- **Owner:** hardikd-zignuts
+- **Owner:** Meet
 - **Status:** Doing
 - **Updated:** 2026-12-25
 

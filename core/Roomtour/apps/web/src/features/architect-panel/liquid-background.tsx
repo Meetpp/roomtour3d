@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
  * Slow liquid behind the home of the architect, with the height lines of a site survey on it.
  * The pointer pushes it. One WebGL shader and no library.
  *
- * DESIGN.md section 9 says that nothing loops. Hardik asked for this one background, so it is
+ * DESIGN.md section 9 says that nothing loops. Meet asked for this one background, so it is
  * the exception. It stays quiet: token colours only, it stops when nobody sees it, and with
  * reduced motion it is one still picture. Without WebGL the canvas of the page shows.
  */

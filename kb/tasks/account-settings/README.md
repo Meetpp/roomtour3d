@@ -1,7 +1,7 @@
 # Account settings
 
 - **Goal:** The `/settings` page keeps its choices on the account, not only in the browser, and reads its lists from the API.
-- **Owner:** hardikd-zignuts
+- **Owner:** Meet
 - **Status:** Doing. Committed, not pushed
 - **Updated:** 2026-12-25
 
@@ -13,7 +13,7 @@ Branch `feat/projects-hardik` of the code repo, commit `f429abe` (not pushed).
 
 ## Next steps
 1. Push and merge soon: the migration `settings` already ran on the database in `.env`. Merge into `main` with the migration, and tell the team.
-2. Abhishek adds `/settings` to `kb/04-api-contract.md`.
+2. Meet adds `/settings` to `kb/04-api-contract.md`.
 
 ## How to run or check it
 `uv run pytest tests/test_settings.py` in `apps/api`. Open `/settings`, change "Sizes in", clear `twinnest-settings` in local storage, reload: the choice stays.

@@ -13,6 +13,6 @@ Read `kb/01-scope.md`, `kb/05-tech-stack.md` and `kb/08-integrations.md`. Think 
 5. Give the total cost for the demo and for testing. The team has ₹5,000 for everything.
 6. Give a backup for each service that the demo story needs, for the case that it is down.
 
-Do not buy anything, create an account or accept terms. A person does that. After Abhishek agrees, update `kb/08-integrations.md`.
+Do not buy anything, create an account or accept terms. A person does that. After Meet agrees, update `kb/08-integrations.md`.
 
 When the files are written, share them as described in `CLAUDE.md`, "Share the work".

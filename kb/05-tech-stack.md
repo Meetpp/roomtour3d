@@ -1,6 +1,6 @@
 # 05. Tech stack
 
-- **Owner:** Abhishek
+- **Owner:** Meet
 
 | Part | Choice | Version | Notes |
 |---|---|---|---|
@@ -10,7 +10,7 @@
 | AI | Not chosen | | |
 | Hosting | Not decided | | |
 
-The stack is in the code repo. Abhishek has not confirmed it yet.
+The stack is in the code repo. Meet has not confirmed it yet.
 
 The web app moved from React + Vite to Next.js on 2026-12-25. See `kb/tasks/frontend-nextjs/`.
 

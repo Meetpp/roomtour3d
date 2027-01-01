@@ -176,8 +176,8 @@ The workflow has steps, not fixed times. If the plan changes, help the person to
 
 1. Build only what the feature card asks for. If the card is not clear, ask the person. Do not guess.
 2. The demo path comes first. A simple solution that works is better than a complete one that does not.
-3. Follow the API contract exactly. If it must change, stop and tell the person to ask Abhishek.
-4. Do not edit files `kb/00` to `kb/11` during a feature. Edit only `kb/walkthrough/<ID>.md` for your own feature, and `kb/tests/<ID>.md` for a feature that you test or fix. You can always update `kb/tasks/` and `kb/code-map.md` (see "Keep the memory current"). The `/hk-` commands of Mukund and Abhishek can change them.
+3. Follow the API contract exactly. If it must change, stop and tell the person to ask Meet.
+4. Do not edit files `kb/00` to `kb/11` during a feature. Edit only `kb/walkthrough/<ID>.md` for your own feature, and `kb/tests/<ID>.md` for a feature that you test or fix. You can always update `kb/tasks/` and `kb/code-map.md` (see "Keep the memory current"). The `/hk-` commands of Mukund and Meet can change them.
 5. Never write a key, a token or a password in the code or in `kb`. Use `.env`, and add the name only to `.env.example`. The app has its own `.env` and `.env.example` in the code repo.
 6. Do not push to `main` with force. Do not delete the work of another person.
 7. In the **code repo**, do not commit, do not make a branch and do not push without the permission of the person. In the **root repo** you commit, pull and push by yourself (see "Share the work").
